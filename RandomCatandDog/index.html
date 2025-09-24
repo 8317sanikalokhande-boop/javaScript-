@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Dog & Cat Images</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+     background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      padding: 20px;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #ff006e;
+      color: white;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #ff5e62;
+    }
+    img {
+      margin-top: 20px;
+      max-width: 400px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>🐶🐱 Random Dog & Cat Images</h1>
+  <button onclick="getDog()">Get Dog</button>
+  <button onclick="getCat()">Get Cat</button>
+  <div>
+    <img id="animalImage" src="" alt="Click a button to load an image">
+  </div>
+
+  <script>
+    async function getDog() {
+      const url = "https://dog.ceo/api/breeds/image/random";
+      const response = await fetch(url);
+      const data = await response.json();
+      document.getElementById("animalImage").src = data.message;
+    }
+
+    async function getCat() {
+      const url = "https://api.thecatapi.com/v1/images/search";
+      const response = await fetch(url);
+      const data = await response.json();
+      document.getElementById("animalImage").src = data[0].url;
+    }
+  </script>
+</body>
+</html>
